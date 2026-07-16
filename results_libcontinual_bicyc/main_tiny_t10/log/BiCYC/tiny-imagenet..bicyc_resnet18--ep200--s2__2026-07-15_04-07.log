@@ -1,0 +1,91 @@
+{'augment': True,
+ 'backbone': {'kwargs': {'is_224': False, 'num_features': 64},
+              'name': 'bicyc_resnet18'},
+ 'batch_size': 256,
+ 'buffer': {'kwargs': {'batch_size': 0, 'buffer_size': 0, 'strategy': 'none'},
+            'name': 'LinearBuffer'},
+ 'classifier': {'kwargs': {'N': 10000,
+                           'adaptation_strategy': 'full',
+                           'adapter_arch': 'mlp',
+                           'adapter_finetune_epochs': 100,
+                           'alpha': 1.0,
+                           'beta': 1.0,
+                           'classifier': 'bayes',
+                           'feat_dim': 64,
+                           'inc_cls_num': 20,
+                           'init_cls_num': 20,
+                           'lamb': 5.0,
+                           'lambda_bi': 5.0,
+                           'lambda_cycle': 2.0,
+                           'lambda_pair': 0.05,
+                           'lr_adapter': 0.01,
+                           'multiplier': 32,
+                           'normalize': True,
+                           'num_class': 200,
+                           'pair_preserve': True,
+                           'prototype_batch_size': 128,
+                           'rotation': True,
+                           'shrink': 0.0,
+                           'task_num': 10,
+                           'warmup_detach_epochs': 2},
+                'name': 'BiCYC'},
+ 'data_root': 'C:/Users/12503/Desktop/chaos/bicyc/data',
+ 'dataset': 'tiny-imagenet',
+ 'deterministic': True,
+ 'device_ids': [0],
+ 'disable_tqdm': True,
+ 'epoch': 200,
+ 'eval_with_test': True,
+ 'image_size': 64,
+ 'inc_cls_num': 20,
+ 'includes': ['headers/data.yaml',
+              'headers/device.yaml',
+              'headers/model.yaml',
+              'headers/optimizer.yaml',
+              'headers/test.yaml'],
+ 'init_cls_num': 20,
+ 'lr_scheduler': {'kwargs': {'gamma': 0.1, 'milestones': [60, 120, 180]},
+                  'name': 'MultiStepLR'},
+ 'n_gpu': 1,
+ 'num_workers': 0,
+ 'optimizer': {'kwargs': {'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005},
+               'name': 'SGD'},
+ 'pin_memory': False,
+ 'reset_seed_each_epoch': False,
+ 'save_path': '../results_libcontinual_bicyc/main_tiny_t10',
+ 'seed': 2,
+ 'setting': 'task-agnostic',
+ 'task_num': 10,
+ 'test_trfms': [{'ToTensor': {}},
+                {'Normalize': {'mean': [0.485, 0.456, 0.406],
+                               'std': [0.229, 0.224, 0.225]}}],
+ 'testing_per_task': True,
+ 'testing_times': 1,
+ 'total_cls_num': 200,
+ 'train_trfms': [{'RandomCrop': {'padding': 8, 'size': 64}},
+                 {'RandomHorizontalFlip': {}},
+                 {'ToTensor': {}},
+                 {'Normalize': {'mean': [0.485, 0.456, 0.406],
+                                'std': [0.229, 0.224, 0.225]}}],
+ 'val_per_epoch': 200,
+ 'warmup': 3}
+================Task 0 Start!================
+[BiCYC] task=0, classes=0:20, head_classes=80, classifier=bayes
+Trainable Parameters for Task 0 : 11735376 / 22937040 (51.16%)
+================Task 0 Training!================
+The training samples number : 10000
+================Train on train set================
+Epoch [0/200] Learning Rate [0.1]	|	Loss: 3.9482 	Average Acc: 2.90 
+================Train on train set================
+Epoch [1/200] Learning Rate [0.1]	|	Loss: 3.7466 	Average Acc: 4.38 
+================Train on train set================
+Epoch [2/200] Learning Rate [0.1]	|	Loss: 3.1570 	Average Acc: 8.78 
+================Train on train set================
+Epoch [3/200] Learning Rate [0.1]	|	Loss: 2.3879 	Average Acc: 17.21 
+================Train on train set================
+Epoch [4/200] Learning Rate [0.1]	|	Loss: 2.0445 	Average Acc: 23.30 
+================Train on train set================
+Epoch [5/200] Learning Rate [0.1]	|	Loss: 1.7968 	Average Acc: 28.20 
+================Train on train set================
+Epoch [6/200] Learning Rate [0.1]	|	Loss: 1.5710 	Average Acc: 32.78 
+================Train on train set================

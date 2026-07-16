@@ -1,0 +1,100 @@
+dataset: &dataset binary_cifar100
+data_root: C:/Users/12503/Desktop/chaos/bicyc/data
+save_path: ../results_libcontinual_bicyc_smoke
+
+total_cls_num: &total_cls_num 4
+init_cls_num: &init_cls_num 2
+inc_cls_num: &inc_cls_num 2
+task_num: &task_num 2
+image_size: &image_size 32
+
+class_order: [68, 56, 78, 8, 23, 84, 90, 65, 74, 76, 40, 89, 3, 92, 55, 9, 26, 80, 43, 38, 58, 70, 77, 1, 85, 19, 17, 50, 28, 53, 13, 81, 45, 82, 6, 59, 83, 16, 15, 44, 91, 41, 72, 60, 79, 52, 20, 10, 31, 54, 37, 95, 14, 71, 96, 98, 97, 2, 64, 66, 42, 22, 35, 86, 24, 34, 87, 21, 99, 0, 88, 27, 18, 94, 11, 12, 47, 25, 30, 46, 62, 69, 36, 61, 7, 63, 75, 5, 32, 4, 51, 48, 73, 93, 39, 67, 29, 49, 57, 33]
+
+epoch: 1
+val_per_epoch: 1
+disable_tqdm: True
+reset_seed_each_epoch: False
+validation_split: 0.1
+batch_size: 64
+testing_times: 1
+testing_per_task: True
+setting: task-agnostic
+
+seed: 0
+deterministic: True
+n_gpu: 1
+device_ids: [0]
+num_workers: 0
+pin_memory: False
+
+train_trfms:
+  - RandomCrop:
+      size: *image_size
+      padding: 4
+  - RandomHorizontalFlip: {}
+  - TrivialAugmentWide:
+      interpolation: BILINEAR
+  - ToTensor: {}
+  - Normalize:
+      mean: [0.5071, 0.4867, 0.4408]
+      std: [0.2675, 0.2565, 0.2761]
+
+test_trfms:
+  - ToTensor: {}
+  - Normalize:
+      mean: [0.5071, 0.4867, 0.4408]
+      std: [0.2675, 0.2565, 0.2761]
+
+optimizer:
+  name: SGD
+  kwargs:
+    lr: 0.01
+    momentum: 0.9
+    weight_decay: 0.0005
+
+lr_scheduler:
+  name: MultiStepLR
+  kwargs:
+    gamma: 0.1
+    milestones: [1]
+
+backbone:
+  name: bicyc_resnet18
+  kwargs:
+    num_features: 64
+    is_224: False
+
+buffer:
+  name: LinearBuffer
+  kwargs:
+    buffer_size: 0
+    batch_size: 0
+    strategy: none
+
+classifier:
+  name: BiCYC
+  kwargs:
+    num_class: *total_cls_num
+    feat_dim: 64
+    init_cls_num: *init_cls_num
+    inc_cls_num: *inc_cls_num
+    task_num: *task_num
+    N: 100
+    alpha: 0.1
+    beta: 1.0
+    lamb: 1.0
+    lambda_bi: 1.0
+    lambda_cycle: 0.5
+    pair_preserve: True
+    lambda_pair: 0.05
+    multiplier: 4
+    shrink: 0.0
+    normalize: True
+    rotation: True
+    classifier: bayes
+    adaptation_strategy: full
+    adapter_arch: mlp
+    lr_adapter: 0.01
+    adapter_finetune_epochs: 1
+    warmup_detach_epochs: 0
+    prototype_batch_size: 64
